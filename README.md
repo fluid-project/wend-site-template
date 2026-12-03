@@ -1,8 +1,9 @@
 # wend-site-template
 
 The template from which the "Edit in Infusion" browser extension makes a new [wend](https://github.com/fluid-project/infusion-6/tree/main/packages/wend)
-site, as a copy of a site the user is viewing - "Make my own copy of this site". The new site is a soft fork: it names
-the site copied as its base, and inherits all of its content, layout and configuration, holding only what it changes.
+site, as a variant of a site the user is viewing - "Make a variant of this site". A variant is a site of the user's own
+which names the site it was made from as its base, and inherits all of its content, layout and configuration, holding
+only what it changes.
 
 This repository isn't a site itself, and isn't built. It is a GitHub template repository, which the extension generates
 a new repository from with `POST /repos/fluid-project/wend-site-template/generate`. It holds what every such site
@@ -25,7 +26,7 @@ With the user's token, holding only `public_repo`:
 
 1. It generates a repository from this template, owned by the user, and waits until its `main` exists.
 2. It commits the files particular to the new site:
-   - `wend.site.json`, naming the site copied as its base and the site's editing configuration, e.g.
+   - `wend.site.json`, naming the site it was made from as its base and the site's editing configuration, e.g.
      `{"bases": ["owner/site"], "editing": "wend/editing.json"}`;
    - `wend/editing.json`, naming the new repository, to which edits are committed;
    - `wend.json`, with the site's title and `baseURL`.
